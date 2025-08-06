@@ -5,6 +5,15 @@ class Book {
         this.read = false
     }
 
+    getTitle() {
+        return this.title
+    }
+
+    getAuthor() {
+        return this.author
+    }
+
+
     isRead() {
         return this.read
     }

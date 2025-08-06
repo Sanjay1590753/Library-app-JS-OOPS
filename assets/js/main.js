@@ -18,16 +18,20 @@ formEl.addEventListener("submit", (e) => {
       document.getElementById('bookTitle').value = ''
       document.getElementById('bookAuthor').value = ''
     }
-
+    })
     function readBook(index) {
 
     }
     function markBookAsRead(index) {
         lib.getBooks()[index].markAsRead()
         renderLibrary()
-
     }
-})
+
+    function removeBook(index) {
+      lib.removeBook(index)
+      renderLibrary()
+    }
+
 
 function renderLibrary() {
     const renderLibEl =document.querySelector('#renderedLibrary')
@@ -42,12 +46,12 @@ function renderLibrary() {
     lib.getBooks().forEach((book, index) => {renderLibEl.innerHTML += `
     <li class="p-3 bg-orange-100 rounded flex justify-between">
             <div class ="${book.isRead() ? 'line-through' :''}">
-                 ${book.title} by ${book.author}
+                 ${book.getTitle()} by ${book.getAuthor()}
             </div>
 
             <div>
                 <button class="px-2 py-1 bg-green-600 text-sm rounded text-white " onclick = "markBookAsRead(${index})">Mark as Read</button>
-                <button class="px-2 py-1 bg-red-600 text-sm rounded text-white">Remove</button>
+                <button class="px-2 py-1 bg-red-600 text-sm rounded text-white" onclick = "removeBook(${index})">Remove</button>
             </div>
         
         </li> `
